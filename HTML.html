@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HTML</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      color: #222;
+    }
+    .container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: rgba(255,255,255,0.7);
+      border-radius: 18px;
+      box-shadow: 0 8px 32px 0 rgba(252,182,159,0.25);
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 2rem;
+      color: #f76b1c;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    .back-link:hover {
+      color: #222;
+    }
+    h1 {
+      text-align: center;
+      color: #f76b1c;
+      font-size: 2.3rem;
+      margin-bottom: 0.5rem;
+    }
+    h1 i {
+      margin-right: 0.5rem;
+    }
+    h2 {
+      color: #f76b1c;
+      margin-top: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .desc {
+      text-align: center;
+      font-size: 1.15rem;
+      margin-bottom: 2rem;
+    }
+    pre {
+      background: #fff6e9;
+      padding: 1rem;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      overflow-x: auto;
+      box-shadow: 0 2px 8px rgba(252,182,159,0.12);
+    }
+    .output {
+      background: #fff6e9;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(252,182,159,0.12);
+    }
+    .live-demo {
+      margin-top: 2rem;
+      background: rgba(255,255,255,0.5);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 8px rgba(252,182,159,0.12);
+    }
+    .live-demo label {
+      font-weight: 600;
+      color: #f76b1c;
+    }
+    .live-demo textarea {
+      width: 100%;
+      min-height: 80px;
+      border-radius: 8px;
+      border: 1px solid #fcb69f;
+      padding: 0.7rem;
+      font-size: 1rem;
+      margin-top: 0.5rem;
+      margin-bottom: 1rem;
+      resize: vertical;
+      background: #fff6e9;
+    }
+    .live-demo .demo-output {
+      background: #fff6e9;
+      border-radius: 8px;
+      min-height: 40px;
+      padding: 1rem;
+      margin-top: 0.5rem;
+      box-shadow: 0 2px 8px rgba(252,182,159,0.12);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1><i class="fa-brands fa-html5"></i>HTML (HyperText Markup Language)</h1>
+    <p class="desc">
+      HTML is the standard markup language used to create the structure of web pages.<br>
+      It defines elements such as headings, paragraphs, links, images, and tables.
+    </p>
+
+    <h2><i class="fa-solid fa-code"></i> Example:</h2>
+    <pre>
+&lt;h1&gt;Hello, World!&lt;/h1&gt;
+&lt;p&gt;This is a paragraph.&lt;/p&gt;
+&lt;a href="https://www.google.com"&gt;Visit Google&lt;/a&gt;
+    </pre>
+
+    <h2><i class="fa-solid fa-eye"></i> Output:</h2>
+    <div class="output">
+      <h1>Hello, World!</h1>
+      <p>This is a paragraph.</p>
+      <a href="https://www.google.com" target="_blank">Visit Google</a>
+    </div>
+
+    <div class="live-demo">
+      <label for="htmlInput">📝 Try it yourself! Type HTML below:</label>
+      <textarea id="htmlInput" placeholder="Type HTML code here...">&lt;h2&gt;Live Demo&lt;/h2&gt;
+&lt;p&gt;Edit this code to see changes instantly!&lt;/p&gt;</textarea>
+      <div class="demo-output" id="demoOutput"></div>
+    </div>
+
+    <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+  </div>
+  <script>
+    const htmlInput = document.getElementById('htmlInput');
+    const demoOutput = document.getElementById('demoOutput');
+    function updateDemo() {
+      demoOutput.innerHTML = htmlInput.value;
+    }
+    htmlInput.addEventListener('input', updateDemo);
+    updateDemo();
+  </script>
+</body>
+</html>
